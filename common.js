@@ -1,5 +1,5 @@
 // Paste your Web App URL here after deploying Code.gs (it ends with /exec)
-const API = "https://script.google.com/macros/s/AKfycbzYipmxPfBiHVOEn05DJ2bidZ_B6g_kHe47hrp-tgURV0n3uIFIGj4kl6X7Bl1J0U6b/exec";
+const API = "https://script.google.com/macros/s/AKfycbw19Tbg_XpNO9WJK4kGNyExl0OqGKyZrfAg5KnFI9LpM3V0h55-ybc6zsLwnN4hsM4/exec";
 
 const LBL = { todo: "To do", doing: "In progress", done: "Done" };
 const STEPS = {
