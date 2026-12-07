@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>INDUSTRIX – Admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="top"><h2 style="margin:0">Admin — INDUSTRIX</h2><a href="index.html">Public page</a></div>
+
+  <section class="panel" id="login">
+    <label for="pw">Admin password</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button class="btn primary" id="loginBtn" style="margin-top:10px">Log in</button>
+    <div class="msg" id="loginMsg" role="status"></div>
+  </section>
+
+  <div id="app" hidden>
+    <section class="panel">
+      <h3 id="formTitle" style="margin-top:0">New task</h3>
+      <input type="hidden" id="id">
+      <label for="title">Title</label><input id="title">
+      <label for="desc">Details</label><textarea id="desc"></textarea>
+      <div class="two">
+        <div><label for="step">Step</label><select id="step"></select></div>
+        <div><label for="status">Status</label>
+          <select id="status"><option value="todo">To do</option><option value="doing">In progress</option><option value="done">Done</option></select></div>
+        <div><label for="owner">Owner</label><input id="owner"></div>
+        <div><label for="date">Date</label><input id="date" type="date"></div>
+      </div>
+      <label for="file">Add images (you can pick several)</label>
+      <input id="file" type="file" accept="image/*" multiple>
+      <div class="previews" id="previews"></div>
+      <div class="acts"><button class="btn primary" id="saveBtn">Save</button><button class="btn" id="resetBtn">New task</button></div>
+      <div class="msg" id="msg" role="status"></div>
+    </section>
+    <section class="panel">
+      <button class="btn" id="importBtn">Import starter tasks</button>
+      <span class="meta"> Adds the 7-step task list and the SolidWorks progress cards. Tasks that already exist are skipped, so it is safe to click twice.</span>
+      <div class="msg" id="importMsg" role="status"></div>
+    </section>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+<script src="common.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let pw = sessionStorage.getItem("ix_pw") || "", tasks = [], newImgs = [], oldImgs = [];
+
+$("step").innerHTML = Object.entries(STEPS).map(([n, s]) => `<option value="${n}">Step ${n} — ${esc(s)}</option>`).join("");
+
+function shrink(file) {
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1280 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = img.width * k; c.height = img.height * k;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      res(c.toDataURL("image/jpeg", .82));
+    };
+    img.src = URL.createObjectURL(file);
+  });
+}
+function drawPreviews() {
+  const all = [...oldImgs.map((u, i) => ({ u, k: "o", i })), ...newImgs.map((u, i) => ({ u, k: "n", i }))];
+  $("previews").innerHTML = all.map(x => `<div class="pv"><img src="${esc(x.u)}" alt="Image preview"><button type="button" class="btn" data-rm="${x.k}${x.i}" aria-label="Remove image">✕</button></div>`).join("");
+}
+function reset() {
+  ["id", "title", "desc", "owner", "date"].forEach(k => $(k).value = "");
+  $("status").value = "todo"; $("step").value = "2"; $("file").value = ""; newImgs = []; oldImgs = [];
+  drawPreviews(); $("formTitle").textContent = "New task";
+}
+async function refresh() {
+  tasks = (await loadTasks()).tasks;
+  $("grid").innerHTML = tasks.map(t => cardHTML(t, true)).join("") || '<p class="empty">No tasks yet.</p>';
+}
+async function enter() {
+  if (!apiReady()) { $("loginMsg").textContent = "Set the Web App URL in common.js first (see README)."; return; }
+  $("loginMsg").textContent = "Checking...";
+  try {
+    const r = await post({ action: "check", password: pw });
+    if (!r.ok) { $("loginMsg").textContent = r.error || "Wrong password"; sessionStorage.removeItem("ix_pw"); return; }
+    sessionStorage.setItem("ix_pw", pw);
+    $("login").hidden = true; $("app").hidden = false; reset(); await refresh();
+  } catch (e) { $("loginMsg").textContent = "Can't reach the API. Check the URL in common.js."; }
+}
+$("loginBtn").onclick = () => { pw = $("pw").value; enter(); };
+$("pw").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click(); });
+$("file").onchange = async e => {
+  for (const f of e.target.files) newImgs.push(await shrink(f));
+  e.target.value = ""; drawPreviews();
+};
+$("previews").addEventListener("click", e => {
+  const b = e.target.closest("[data-rm]"); if (!b) return;
+  const k = b.dataset.rm[0], i = +b.dataset.rm.slice(1);
+  (k === "o" ? oldImgs : newImgs).splice(i, 1); drawPreviews();
+});
+$("resetBtn").onclick = reset;
+$("saveBtn").onclick = async () => {
+  if (!$("title").value.trim()) { $("msg").textContent = "Enter a title for the task."; return; }
+  $("msg").textContent = "Saving..."; $("saveBtn").disabled = true;
+  const task = { id: $("id").value, title: $("title").value.trim(), desc: $("desc").value, status: $("status").value, step: +$("step").value, owner: $("owner").value, date: $("date").value, image: oldImgs.join("|") };
+  try {
+    const r = await post({ action: "save", password: pw, task, imageData: newImgs });
+    $("msg").textContent = r.ok ? "Saved." : (r.error || "Something went wrong.");
+    if (r.ok) { reset(); await refresh(); }
+  } catch (e) { $("msg").textContent = "Connection error."; }
+  $("saveBtn").disabled = false;
+};
+$("importBtn").onclick = async () => {
+  $("importMsg").textContent = "Importing..."; $("importBtn").disabled = true;
+  try {
+    const r = await post({ action: "import", password: pw, tasks: SEED });
+    $("importMsg").textContent = r.ok ? `Done — ${r.added} added, ${r.skipped} already there.` : (r.error || "Something went wrong.");
+    if (r.ok) await refresh();
+  } catch (e) { $("importMsg").textContent = "Connection error."; }
+  $("importBtn").disabled = false;
+};
+$("grid").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-edit],button[data-del]"); if (!b) return;
+  if (b.dataset.edit) {
+    const t = tasks.find(x => x.id == b.dataset.edit);
+    $("id").value = t.id; $("title").value = t.title; $("desc").value = t.desc; $("status").value = t.status;
+    $("step").value = t.step || 2; $("owner").value = t.owner; $("date").value = t.date;
+    oldImgs = imgs(t); newImgs = []; drawPreviews();
+    $("formTitle").textContent = "Edit task"; scrollTo({ top: 0 });
+  } else {
+    if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Confirm delete?"; return; }
+    await post({ action: "delete", password: pw, id: b.dataset.del }); refresh();
+  }
+});
+initLightbox();
+if (pw) enter();
+</script>
+</body>
+</html>
