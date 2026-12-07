@@ -42,3 +42,8 @@ Open `admin.html`, log in, and click **Import starter tasks**. It adds the 7-ste
 - Clicking an image on the public page opens a larger view.
 - The public page reads from the sheet; writing and deleting need the password.
 - Never put the password in a file on GitHub. It only lives in Script Properties.
+
+## Added later
+- `fx.css` / `fx.js` – animations (hero, conveyor, reveal, 3D cards)
+- `system.js` – system overview, stations, FSM, pin map and open points (from the system PDF)
+- `images/d-*.jpg` – new SolidWorks part and assembly images (13 new tasks in `common.js`)

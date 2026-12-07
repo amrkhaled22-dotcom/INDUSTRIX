@@ -1,5 +1,5 @@
 // Paste your Web App URL here after deploying Code.gs (it ends with /exec)
-const API = "https://script.google.com/macros/s/AKfycby6o5x44qO2C_CWlGY_4hb3Lr4b16mp4cBxV0EohE56dfglbS_lc9tL0mYq63O-j34m/exec";
+const API = "PASTE_WEB_APP_URL_HERE";
 
 const LBL = { todo: "To do", doing: "In progress", done: "Done" };
 const STEPS = {
@@ -21,8 +21,21 @@ const SEED = [
   { id: "e2-1", step: 2, title: "Conveyor frame design (base)", desc: "Main frame with ventilation slots, mounting holes and tab-and-slot joints.", status: "done", owner: "", date: "2026-11-27", image: "images/base-1.jpg|images/base-2.jpg|images/base-3.jpg" },
   { id: "e2-2", step: 2, title: "Roller design", desc: "Roller with shaft ends and chamfered edges.", status: "done", owner: "", date: "2026-11-27", image: "images/roller-1.jpg|images/roller-2.jpg" },
   { id: "e2-3", step: 2, title: "IR sensor holder", desc: "Holder with rib, chamfers and a mounting base.", status: "done", owner: "", date: "2026-11-27", image: "images/holder-1.jpg|images/holder-2.jpg|images/holder-3.jpg" },
-  { id: "e2-4", step: 2, title: "Conveyor assembly (Assem4)", desc: "Frame assembled with the NEMA17 motor, the IR sensor and its holder.", status: "done", owner: "", date: "2026-11-27", image: "images/assembly-1.jpg|images/assembly-2.jpg|images/assembly-3.jpg" },
+  { id: "e2-4", step: 2, title: "Conveyor assembly (Assem4)", desc: "Frame assembled with the NEMA17 motor, the IR sensor and its holder.", status: "done", owner: "", date: "2026-11-27", image: "images/assembly-1.jpg|images/assembly-2.jpg|images/assembly-3.jpg|images/d-conv.jpg" },
   { id: "e2-5", step: 2, title: "Off-the-shelf component models", desc: "NEMA17 motor, LM393 IR sensor and servo models, ready for assembly.", status: "done", owner: "", date: "2026-11-27", image: "images/nema17.jpg|images/ir-sensor.jpg|images/servo-1.jpg|images/servo-2.jpg" },
+  { id: "d2-1", step: 2, title: "Full line assembly (2525)", desc: "The complete project assembly in SolidWorks: conveyor, carriage mechanism, robot arm and frame.", status: "done", owner: "", date: "2026-12-07", image: "images/d-asm-1.jpg|images/d-asm-2.jpg|images/d-asm-3.jpg" },
+  { id: "d2-2", step: 2, title: "Robotic arm assembly", desc: "Complete arm with dual manipulator and 140 mm shank. It takes the bottle from the gripper and moves it out of the line.", status: "done", owner: "", date: "2026-12-07", image: "images/d-arm-full.jpg" },
+  { id: "d2-3", step: 2, title: "Gripper", desc: "Gripper with its stepper motor, used to hold the bottle.", status: "done", owner: "", date: "2026-12-07", image: "images/d-grip.jpg" },
+  { id: "d2-4", step: 2, title: "Arm body and socket", desc: "robot_belt_arm main_body_v2 and socket_v2.", status: "done", owner: "", date: "2026-12-07", image: "images/d-arm-body.jpg|images/d-arm-socket.jpg" },
+  { id: "d2-5", step: 2, title: "Arm links", desc: "Lever and lower_shank_140 of the robot arm.", status: "done", owner: "", date: "2026-12-07", image: "images/d-arm-lever.jpg|images/d-arm-shank.jpg" },
+  { id: "d2-6", step: 2, title: "Rotate gear and GT2 pulley", desc: "Rotate gear of the arm and a GT2-20T timing pulley.", status: "done", owner: "", date: "2026-12-07", image: "images/d-arm-gear.jpg|images/d-pulley.jpg" },
+  { id: "d2-7", step: 2, title: "Belt base", desc: "Base part of the belt mechanism.", status: "done", owner: "", date: "2026-12-07", image: "images/d-belt-base.jpg" },
+  { id: "d2-8", step: 2, title: "Main frame", desc: "Rectangular frame with tab-and-slot joints and a cutout window.", status: "done", owner: "", date: "2026-12-07", image: "images/d-frame-1.jpg" },
+  { id: "d2-9", step: 2, title: "Brackets and supports", desc: "Motor base plate, U-bracket, part 6552 and part 544 (guide rails).", status: "done", owner: "", date: "2026-12-07", image: "images/d-brackets-1.jpg|images/d-brackets-2.jpg|images/d-brackets-3.jpg|images/d-brackets-4.jpg" },
+  { id: "d2-10", step: 2, title: "Lead screw and nuts", desc: "Ultra-precision lead screw (97783A170) with the T8 lead screw nut and a brass flange nut.", status: "done", owner: "", date: "2026-12-07", image: "images/d-screw.jpg|images/d-nut-1.jpg|images/d-nut-2.jpg" },
+  { id: "d2-11", step: 2, title: "Ball and thrust bearings", desc: "F624ZZ and F686ZZ flanged bearings and a 51105 thrust bearing.", status: "done", owner: "", date: "2026-12-07", image: "images/d-bear-1.jpg|images/d-bear-2.jpg|images/d-bear-3.jpg" },
+  { id: "d2-12", step: 2, title: "Mounted and linear bearings", desc: "5912K79 oil-embedded mounted sleeve bearings and a 3766N15 ball linear bearing.", status: "done", owner: "", date: "2026-12-07", image: "images/d-bear-4.jpg|images/d-bear-5.jpg|images/d-bear-6.jpg" },
+  { id: "d2-13", step: 2, title: "Stepper motor and shaft coupling", desc: "6627T66 stepper motor and a 5395T211 set screw shaft coupling.", status: "done", owner: "", date: "2026-12-07", image: "images/d-motor.jpg|images/d-coupling.jpg" },
   { id: "t2-1", step: 2, title: "Full model of the U-shaped line, based on the approved drawing", desc: "", status: "doing", owner: "", date: "", image: "" },
   { id: "t2-2", step: 2, title: "Design the holders and the lead screw system", desc: "", status: "doing", owner: "", date: "", image: "" },
   { id: "t2-3", step: 2, title: "Design the stations: filling, capping and labeling", desc: "", status: "todo", owner: "", date: "", image: "" },
