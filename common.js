@@ -47,6 +47,8 @@ const SEED = [
   { id: "t4-1", step: 4, title: "Static analysis on the holders and the lead screw frame", desc: "", status: "todo", owner: "", date: "", image: "" },
   { id: "t4-2", step: 4, title: "Topology optimization on the suitable parts", desc: "", status: "todo", owner: "", date: "", image: "" },
   { id: "t4-3", step: 4, title: "Update the design based on the analysis and optimization results", desc: "", status: "todo", owner: "", date: "", image: "" },
+  { id: "s4-1", step: 4, title: "Wokwi simulation of the full line (v5)", desc: "ESP32 with 4 A4988 stepper drivers, 2 servos, IR and limit sensors, level pot, START/STOP and an error LED. Pump and label motors are shown as lamps because Wokwi has no L298N part.", status: "done", owner: "", date: "2026-12-08", image: "images/sim-wokwi.jpg" },
+  { id: "s4-2", step: 4, title: "Proteus simulation of the full line", desc: "", status: "todo", owner: "", date: "", image: "" },
 
   { id: "t5-1", step: 5, title: "Program the ESP32 with the line sequence: fill, cap, label, handoff", desc: "", status: "todo", owner: "", date: "", image: "" },
   { id: "t5-2", step: 5, title: "Connect the drivers, relays and sensor, and test them", desc: "", status: "todo", owner: "", date: "", image: "" },
